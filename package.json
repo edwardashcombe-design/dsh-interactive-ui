@@ -1,0 +1,55 @@
+{
+  "name": "dsh-interactive-ui",
+  "version": "1.0.0",
+  "description": "Interactive UI 交互式组件：在聊天回复里直接渲染可点击的复选框任务清单与进度条，AI 可生成、读取并修改勾选状态。",
+  "type": "module",
+  "main": "lib/index.js",
+  "license": "MIT",
+  "author": "edwardashcombe-design",
+  "homepage": "https://github.com/edwardashcombe-design/dsh-interactive-ui#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/edwardashcombe-design/dsh-interactive-ui.git"
+  },
+  "bugs": {
+    "url": "https://github.com/edwardashcombe-design/dsh-interactive-ui/issues"
+  },
+  "keywords": [
+    "deepseek",
+    "dsh",
+    "dsh-plugin",
+    "interactive",
+    "ui",
+    "checklist"
+  ],
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./protocol": "./lib/validation.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "docs",
+    "screenshots.json",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": []
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
