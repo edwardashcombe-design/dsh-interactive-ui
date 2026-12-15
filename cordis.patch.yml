@@ -1,0 +1,3 @@
+- insert:
+    - id: interactive-ui
+      name: dsh-interactive-ui
