@@ -1,7 +1,7 @@
 {
   "name": "dsh-interactive-ui",
-  "version": "1.0.0",
-  "description": "Interactive UI 交互式组件：在聊天回复里直接渲染可点击的复选框任务清单与进度条，AI 可生成、读取并修改勾选状态。",
+  "version": "2.1.0",
+  "description": "Interactive UI 2.1 通用生成式交互组件：AI 按任意对话上下文在回复中渲染可交互界面（清单、进度、选择、表格、对比、时间线、表单、记忆卡、日历、计数器、标签页、折叠面板），支持隐式触发与表格分组统计，状态自动保存并可由 AI 读写修改。",
   "type": "module",
   "main": "lib/index.js",
   "license": "MIT",

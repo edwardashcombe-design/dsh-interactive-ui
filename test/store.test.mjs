@@ -36,7 +36,7 @@ test('put/get persists atomically and survives a store reload', (t) => {
   assert.equal(store.count(), 1)
 
   const onDisk = JSON.parse(readFileSync(file, 'utf8'))
-  assert.equal(onDisk.version, 1)
+  assert.equal(onDisk.version, 2)
   assert.equal(onDisk.components[storageKey('conv-1', 'msg-1', 'comp-1')].componentId, 'comp-1')
   assert.deepEqual(readdirSync(join(file, '..')), ['state.json'])
 

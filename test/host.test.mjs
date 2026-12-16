@@ -138,7 +138,7 @@ test('host plugin registers route, tools and prompt section with no core modific
   assert.equal(host.routes.length, 1)
   assert.equal(host.routes[0].kind, 'prefix')
   assert.equal(host.routes[0].path, '/interactive-ui')
-  assert.deepEqual([...host.tools.keys()].sort(), ['interactive_ui_delete', 'interactive_ui_list', 'interactive_ui_update'])
+  assert.deepEqual([...host.tools.keys()].sort(), ['interactive_ui_action', 'interactive_ui_delete', 'interactive_ui_list', 'interactive_ui_update'])
   assert.equal(host.sections.length, 1)
   assert.equal(host.sections[0].name, 'interactive-ui')
   assert.match(host.sections[0].text(), /interactive_checklist/)
@@ -170,7 +170,7 @@ test('HTTP API enforces method, content type, CSRF header, JSON shape and admiss
 
 test('oversized JSON bodies are rejected with 413 without crashing the host', async (t) => {
   const host = await bootHost(t)
-  const huge = JSON.stringify({ conversationId: 'c', messageId: 'm', payload: { type: 'interactive_checklist', component_id: 'big', title: 'x', items: [] }, pad: 'x'.repeat(300 * 1024) })
+  const huge = JSON.stringify({ conversationId: 'c', messageId: 'm', payload: { type: 'interactive_checklist', component_id: 'big', title: 'x', items: [] }, pad: 'x'.repeat(600 * 1024) })
   const result = await host.api('render', huge)
   assert.equal(result.status, 413)
   assert.equal(result.data.ok, false)
